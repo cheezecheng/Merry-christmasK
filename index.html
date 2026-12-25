@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣诞快乐，柯莹蔓 🎄</title>
+  <style>
+    :root {
+      --pink: #ffb3c7;
+      --rose: #ff6b8b;
+      --mint: #b8f2e6;
+      --cream: #fff6f0;
+      --gold: #ffd59e;
+      --deep: #5b2a4e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      color: var(--deep);
+      overflow-x: hidden;
+      background: linear-gradient(170deg, #ffe3ec 0%, #ffd1dc 40%, #d9f7ef 100%);
+      min-height: 100vh;
+    }
+
+    /* 飘雪 */
+    .flake {
+      position: fixed;
+      top: -20px;
+      color: #fff;
+      text-shadow: 0 0 6px #ffc2d6;
+      pointer-events: none;
+      z-index: 2;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); }
+    }
+
+    /* 顶部彩灯 */
+    .lights {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 40px;
+      display: flex;
+      justify-content: space-around;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .lights i {
+      width: 14px; height: 18px;
+      border-radius: 0 0 50% 50%;
+      background: var(--c);
+      box-shadow: 0 0 14px 3px var(--c);
+      animation: blink 1.6s ease-in-out infinite;
+      animation-delay: var(--d);
+      margin-top: 4px;
+      position: relative;
+    }
+    .lights i::before {
+      content: "";
+      position: absolute;
+      top: -10px; left: 6px;
+      width: 2px; height: 10px;
+      background: #7a5566;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; filter: brightness(1.1); }
+      50% { opacity: .35; filter: brightness(.7); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+      text-align: center;
+    }
+
+    /* 圣诞树 */
+    .tree-wrap { position: relative; height: 260px; margin-bottom: 8px; }
+    .tree {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 260px;
+    }
+    .tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #7fd6b8;
+      filter: drop-shadow(0 6px 0 rgba(91, 42, 78, .15));
+    }
+    .tier.t1 { top: 0;    border-width: 0 60px 80px; }
+    .tier.t2 { top: 50px; border-width: 0 80px 90px; border-bottom-color: #63c9a6; }
+    .tier.t3 { top: 110px; border-width: 0 100px 100px; border-bottom-color: #4fb995; }
+    .trunk {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 36px; height: 34px;
+      background: #c98b74;
+      border-radius: 6px;
+    }
+    .star {
+      position: absolute;
+      top: -18px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      color: var(--gold);
+      text-shadow: 0 0 18px #ffe08a, 0 0 4px #fff;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.15) rotate(12deg); }
+    }
+    .ornament {
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--o);
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,.12), 0 0 8px var(--o);
+      animation: bob 3s ease-in-out infinite;
+      animation-delay: var(--d);
+      cursor: pointer;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* 标题 */
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(34px, 7vw, 56px);
+      font-family: "Segoe Script", "Brush Script MT", "Microsoft YaHei", cursive;
+      color: var(--rose);
+      text-shadow: 2px 3px 0 #fff, 4px 6px 0 rgba(255, 107, 139, .25);
+      line-height: 1.2;
+    }
+    .sub {
+      display: inline-block;
+      margin: 0 0 24px;
+      padding: 6px 18px;
+      background: #fff;
+      border-radius: 999px;
+      color: var(--rose);
+      font-weight: bold;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 0 var(--pink);
+    }
+
+    /* 卡片 */
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, .85);
+      border: 3px dashed var(--pink);
+      border-radius: 28px;
+      padding: 28px 26px;
+      margin: 0 auto 26px;
+      box-shadow: 0 12px 0 rgba(255, 179, 199, .45);
+      backdrop-filter: blur(4px);
+    }
+    .card::before {
+      content: "🎀";
+      position: absolute;
+      top: -22px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 34px;
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.95;
+    }
+    .typing { min-height: 8em; text-align: left; }
+    .caret {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: var(--rose);
+      vertical-align: middle;
+      animation: caret 1s steps(2) infinite;
+    }
+    @keyframes caret { 50% { opacity: 0; } }
+
+    .wish-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .wish-list li {
+      background: linear-gradient(135deg, #fff, #ffeef3);
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-weight: bold;
+      border: 2px solid var(--mint);
+      transition: transform .2s;
+    }
+    .wish-list li:hover { transform: translateY(-4px) rotate(-2deg); }
+    .wish-list span { display: block; font-size: 30px; margin-bottom: 4px; }
+
+    /* 按钮 */
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 34px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), #ff8fab);
+      box-shadow: 0 6px 0 #d94a6c, 0 10px 20px rgba(255, 107, 139, .35);
+      transition: transform .1s, box-shadow .1s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d94a6c; }
+
+    .gift-box {
+      margin: 10px auto 0;
+      width: 180px;
+      height: 150px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gift-box .body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 110px;
+      background: linear-gradient(135deg, #ff8fab, #ff6b8b);
+      border-radius: 14px;
+      box-shadow: inset -8px 0 0 rgba(0,0,0,.08);
+    }
+    .gift-box .lid {
+      position: absolute;
+      top: 20px; left: -8px; right: -8px;
+      height: 40px;
+      background: #ffb3c7;
+      border-radius: 12px;
+      transition: transform .5s, opacity .5s;
+    }
+    .gift-box .ribbon-v, .gift-box .ribbon-h {
+      position: absolute;
+      background: #fff6a8;
+    }
+    .gift-box .ribbon-v { top: 0; bottom: 0; left: 50%; width: 22px; transform: translateX(-50%); }
+    .gift-box .ribbon-h { left: 0; right: 0; top: 20px; height: 40px; }
+    .gift-box .bow {
+      position: absolute;
+      top: -6px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 34px;
+    }
+    .gift-box.open .lid { transform: translateY(-70px) rotate(-18deg); opacity: 0; }
+    .reveal {
+      margin-top: 16px;
+      font-size: 20px;
+      color: var(--rose);
+      font-weight: bold;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .6s;
+    }
+    .reveal.show { opacity: 1; transform: none; }
+
+    .footer {
+      margin-top: 40px;
+      color: var(--deep);
+      opacity: .75;
+      font-size: 14px;
+    }
+
+    /* 点击爱心 */
+    .pop {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 5;
+      animation: pop 1s ease-out forwards;
+    }
+    @keyframes pop {
+      to { transform: translate(var(--x), -90px) scale(.4); opacity: 0; }
+    }
+
+    /* 照片 */
+    .photo-frame {
+      position: relative;
+      width: min(340px, 86%);
+      margin: 8px auto 4px;
+      padding: 12px 12px 46px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(255, 107, 139, .3);
+      transform: rotate(-2deg);
+      transition: transform .3s;
+    }
+    .photo-frame:hover { transform: rotate(0deg) scale(1.02); }
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .photo-frame .cap {
+      position: absolute;
+      bottom: 12px; left: 0; right: 0;
+      text-align: center;
+      font-family: "Segoe Script", "Brush Script MT", cursive;
+      color: var(--rose);
+      font-size: 20px;
+    }
+    .photo-frame::before {
+      content: "📸";
+      position: absolute;
+      top: -14px; right: -10px;
+      font-size: 28px;
+      transform: rotate(12deg);
+    }
+    .photo-frame .tape {
+      position: absolute;
+      top: -10px; left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 80px; height: 22px;
+      background: rgba(184, 242, 230, .8);
+      border-radius: 3px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 22px 18px; }
+      .card p { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <main>
+    <div class="tree-wrap">
+      <div class="tree" id="tree">
+        <div class="star">★</div>
+        <div class="tier t1"></div>
+        <div class="tier t2"></div>
+        <div class="tier t3"></div>
+        <div class="trunk"></div>
+      </div>
+    </div>
+
+    <h1>圣诞快乐，柯莹蔓</h1>
+    <div class="sub">🎄 Merry Christmas · 给最可爱的你 🎄</div>
+
+    <section class="card">
+      <div class="photo-frame">
+        <span class="tape"></span>
+        <img src="photo.jpg" alt="柯莹蔓" onerror="this.onerror=null;this.alt='请把照片放在同一文件夹';this.style.background='#ffe3ec';this.style.minHeight='300px';" />
+        <span class="cap">柯莹蔓 ♡</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="typing" id="typing"><span class="caret"></span></p>
+    </section>
+
+    <section class="card">
+      <p><b>我想对你说的小愿望 ✨</b></p>
+      <ul class="wish-list">
+        <li><span>🧸</span>每天都开心</li>
+        <li><span>🍰</span>甜甜的好心情</li>
+        <li><span>🌟</span>心想事成</li>
+        <li><span>💌</span>被温柔以待</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <p>送你一份圣诞小礼物 🎁</p>
+      <div class="gift-box" id="gift" role="button" tabindex="0" aria-label="打开礼物">
+        <div class="body"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="lid"></div>
+        <div class="bow">🎀</div>
+      </div>
+      <div class="reveal" id="reveal">我最喜欢你了，永远陪你过每一个圣诞 💕</div>
+    </section>
+
+    <button class="btn" id="magic">点我许个愿 ✨</button>
+
+    <p class="footer">Made with 💗 · 2026 Christmas</p>
+  </main>
+
+  <script>
+    // 彩灯
+    const lights = document.getElementById("lights");
+    const colors = ["#ff6b8b", "#ffd59e", "#b8f2e6", "#c6b3ff", "#fff27a"];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("i");
+      b.style.setProperty("--c", colors[i % colors.length]);
+      b.style.setProperty("--d", (i * 0.2) + "s");
+      lights.appendChild(b);
+    }
+
+    // 飘雪与小元素（雪花、爱心、星星）
+    const decor = ["❄", "❄", "✿", "♡", "★"];
+    for (let i = 0; i < 42; i++) {
+      const s = document.createElement("span");
+      s.className = "flake";
+      s.textContent = decor[i % decor.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = (10 + Math.random() * 16) + "px";
+      s.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      s.style.animationDuration = (8 + Math.random() * 10) + "s";
+      s.style.animationDelay = (-Math.random() * 18) + "s";
+      if (s.textContent === "❄" || s.textContent === "✿") s.style.color = "#fff";
+      else s.style.color = ["#ff8fab", "#ffd59e", "#fff27a"][i % 3];
+      document.body.appendChild(s);
+    }
+
+    // 树上的彩球
+    const tree = document.getElementById("tree");
+    const balls = [
+      [120, 40, "#ff6b8b"], [90, 95, "#ffd59e"], [150, 100, "#c6b3ff"],
+      [70, 150, "#fff27a"], [125, 160, "#ff8fab"], [175, 150, "#b8f2e6"],
+      [50, 205, "#ffb3c7"], [120, 215, "#ffd59e"], [190, 205, "#c6b3ff"]
+    ];
+    balls.forEach(([x, y, c], i) => {
+      const o = document.createElement("span");
+      o.className = "ornament";
+      o.style.left = (x - 7) + "px";
+      o.style.top = y + "px";
+      o.style.setProperty("--o", c);
+      o.style.setProperty("--d", (i * 0.3) + "s");
+      tree.appendChild(o);
+    });
+
+    // 打字机效果
+    const message = "亲爱的柯莹蔓：\n\n圣诞快乐呀！🎄\n这个冬天因为有你，every day 都变得暖暖的。\n愿你的笑容像圣诞灯一样亮，\n愿你想要的都能慢慢实现，\n也愿我们一起走过的每一个季节，都甜甜的。\n\n爱你的程豪";
+    const typingEl = document.getElementById("typing");
+    let idx = 0;
+    function typeNext() {
+      if (idx <= message.length) {
+        typingEl.innerHTML = message.slice(0, idx).replace(/\n/g, "<br>") + '<span class="caret"></span>';
+        idx++;
+        setTimeout(typeNext, 60);
+      }
+    }
+    setTimeout(typeNext, 600);
+
+    // 礼物盒
+    const gift = document.getElementById("gift");
+    const reveal = document.getElementById("reveal");
+    function openGift() {
+      gift.classList.add("open");
+      reveal.classList.add("show");
+    }
+    gift.addEventListener("click", openGift);
+    gift.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openGift(); });
+
+    // 许愿按钮：撒星星
+    const hearts = ["💖", "✨", "🎀", "⭐", "💕", "🎄"];
+    function burst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("span");
+        p.className = "pop";
+        p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.setProperty("--x", (Math.random() * 160 - 80) + "px");
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+      }
+    }
+    document.getElementById("magic").addEventListener("click", (e) => {
+      burst(e.clientX, e.clientY, 18);
+    });
+
+    // 点击任意处冒出小爱心
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button, .gift-box")) return;
+      burst(e.clientX, e.clientY, 3);
+    });
+  </script>
+</body>
+</html>
